@@ -43,6 +43,8 @@ p{margin:0}
 .pk{border-top:1px solid var(--edge);padding-top:12px;display:grid;gap:4px}
 .pk b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600}
 .pk p{color:var(--soft);font-size:15px}
+.price{margin:0;font-size:15px}
+.price b{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;margin-right:6px}
 .sizes{display:flex;flex-wrap:wrap;gap:6px}
 .sizes span{font-size:13px;border:1px solid var(--edge);border-radius:999px;padding:3px 10px;white-space:nowrap;background:rgba(255,248,236,.06)}
 .proof{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--rice);background:rgba(47,107,58,.32);border:1px solid rgba(143,209,156,.45);border-radius:14px;padding:10px 12px}
@@ -93,6 +95,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 <p class="org" id="c-use"></p>
 <span class="swatch"><i id="c-sw"></i><span id="c-lid"></span></span>
 <div class="pk"><b id="c-pk"></b><p id="c-pkd"></p></div>
+<p class="price"><b id="c-price"></b> <span id="c-pnote"></span></p>
 <div class="sizes" id="c-sizes"></div>
 <p class="proof"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="#8FD19C" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#8FD19C" stroke-width="2"/></svg><span>Every raw material lot tested at an NABL-accredited lab, with the report one scan away on the pack.</span></p>
 </article>
@@ -111,7 +114,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 </nav>
 </div>
 </main>
-<p class="note">Design preview. Jar and pouch materials, sizes and lid colours are proposals until the founders and suppliers confirm them. The QR code and batch number on the packs are samples.</p>
+<p class="note">Design preview. Jar and pouch materials, sizes and lid colours are proposals until the founders and suppliers confirm them. The QR code and batch number on the packs are samples. Launch prices are proposals until the founders approve them.</p>
 
 <script type="module">
 import * as THREE from 'three';
@@ -119,11 +122,11 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 (async()=>{
 const SP=[
-{id:'chilli',te:'కారం పొడి',en:'Chilli powder',org:'Guntur Teja for heat, Byadgi for colour.',use:'Steady heat and a deep red for pulusu, curries and pickles.',c:'#C4302B',cn:'Chilli red',p:'#B8221A',s:['₹10 sachet','100 g','200 g','500 g','1 kg']},
-{id:'turmeric',te:'పసుపు',en:'Turmeric powder',org:'Nizamabad turmeric fingers.',use:'The golden start of dal, rasam and almost every tadka.',c:'#F2A900',cn:'Turmeric yellow',p:'#E7A10C',s:['₹10 sachet','100 g','200 g','500 g','1 kg']},
-{id:'coriander',te:'ధనియాల పొడి',en:'Coriander powder',org:'Whole coriander seed, ground fresh.',use:'Citrusy and nutty, for gravies, fries and kurma.',c:'#5E7D2F',cn:'Coriander green',p:'#9C8A4E',s:['₹10 sachet','100 g','200 g','500 g']},
-{id:'jeera',te:'జీలకర్ర పొడి',en:'Jeera powder',org:'Unjha cumin, cleaned and sorted before grinding.',use:'Warm and earthy, for buttermilk, raita, rasam and pulao.',c:'#8A7350',cn:'Cumin khaki',p:'#7B6343',s:['₹10 sachet','50 g','100 g','200 g']},
-{id:'garam',te:'గరం మసాలా',en:'Garam masala',org:'Whole spices, roasted and ground.',use:'Rounds off curries, kurma and festive gravies.',c:'#5B2A45',cn:'Garam masala plum',p:'#6A4530',s:['₹5 and ₹10 sachets','50 g','100 g','200 g']}];
+{id:'chilli',m:{pouch:69,amber:199,steel:499},te:'కారం పొడి',en:'Chilli powder',org:'Guntur Teja for heat, Byadgi for colour.',use:'Steady heat and a deep red for pulusu, curries and pickles.',c:'#C4302B',cn:'Chilli red',p:'#B8221A',s:['₹10 sachet','100 g','200 g','500 g','1 kg']},
+{id:'turmeric',m:{pouch:69,amber:199,steel:499},te:'పసుపు',en:'Turmeric powder',org:'Nizamabad turmeric fingers.',use:'The golden start of dal, rasam and almost every tadka.',c:'#F2A900',cn:'Turmeric yellow',p:'#E7A10C',s:['₹10 sachet','100 g','200 g','500 g','1 kg']},
+{id:'coriander',m:{pouch:55,amber:179,steel:479},te:'ధనియాల పొడి',en:'Coriander powder',org:'Whole coriander seed, ground fresh.',use:'Citrusy and nutty, for gravies, fries and kurma.',c:'#5E7D2F',cn:'Coriander green',p:'#9C8A4E',s:['₹10 sachet','100 g','200 g','500 g']},
+{id:'jeera',m:{pouch:89,amber:219,steel:519},te:'జీలకర్ర పొడి',en:'Jeera powder',org:'Unjha cumin, cleaned and sorted before grinding.',use:'Warm and earthy, for buttermilk, raita, rasam and pulao.',c:'#8A7350',cn:'Cumin khaki',p:'#7B6343',s:['₹10 sachet','50 g','100 g','200 g']},
+{id:'garam',m:{pouch:119,amber:249,steel:549},te:'గరం మసాలా',en:'Garam masala',org:'Whole spices, roasted and ground.',use:'Rounds off curries, kurma and festive gravies.',c:'#5B2A45',cn:'Garam masala plum',p:'#6A4530',s:['₹5 and ₹10 sachets','50 g','100 g','200 g']}];
 const PK={amber:{t:'Amber glass jar, 200 ml',d:'Holds one 100 g refill. Amber glass keeps light off the powder, a silicone gasket keeps air out, and the hinged lid is the colour of the spice inside. Ceramic-printed label.'},
 steel:{t:'SS 304 steel jar, 200 ml',d:'Food-grade stainless steel with a laser-etched muggu label and the same gasket lid in the spice colour. Made to stay in the kitchen for years.'},
 pouch:{t:'Paper refill pouch, 100 g',d:'A paper-based stand-up pouch with a reseal zip, printed with the batch code and lab report QR. Pour it into your jar and keep the batch code.'}};
@@ -138,6 +141,7 @@ function card(){const s=SP[st.sel],p=PK[st.mode];
 $('c-te').textContent=s.te;$('c-en').textContent=s.en;$('c-org').textContent=s.org;$('c-use').textContent=s.use;
 $('c-sw').style.background=s.c;$('c-lid').textContent=(st.mode==='pouch'?'Pack colour: ':'Lid and gasket: ')+s.cn;
 $('c-pk').textContent=p.t;$('c-pkd').textContent=p.d;
+$('c-price').textContent='₹'+s.m[st.mode];$('c-pnote').textContent=st.mode==='pouch'?'launch price, 100 g refill, MRP incl. GST':'launch price, jar with the first 100 g refill, MRP incl. GST';
 $('c-sizes').innerHTML=s.s.map(x=>`<span>${x}</span>`).join('');
 document.querySelectorAll('.chip').forEach((b,i)=>{b.setAttribute('aria-selected',i===st.sel);b.tabIndex=i===st.sel?0:-1});
 document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
