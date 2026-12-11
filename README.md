@@ -9,7 +9,7 @@ Preview in a Codespace: `npx serve .` (or `python3 -m http.server`) and open `/s
 
 ## Website
 
-`website/index.html` is the single-file Thalimpu website preview (no build step). Open it directly or serve the repo and go to `/website/`.
+`index.html` is the Thalimpu website: one file, no build step. It opens with a live 3D tadka (brass ladle over a diya, mustard seeds popping, chillies, turmeric and curry leaves turning round it) and has the 3D spice shelf built in (`#spices`), plus lab testing, the dabba, festival packs, restaurant enquiries and the story. three.js 0.170.0 loads from jsDelivr. Serve the repo (`npx serve .`) and open `/`. `website/` now redirects to the home page; `showcase/` still works on its own.
 
 ## Brand
 
