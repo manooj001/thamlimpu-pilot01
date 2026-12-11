@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* door: thoranam + nav */
 .door{position:fixed;inset:0 0 auto 0;z-index:20;pointer-events:none}
-.toran{display:block;width:100%;height:50px;position:relative;z-index:2}
+.toran{display:block;width:100%;height:50px;position:relative;z-index:2;background:linear-gradient(#2A0705 0 60%,rgba(42,7,5,0))}
 nav{pointer-events:auto;margin:-28px max(2vw,10px) 0;padding-top:16px!important;padding:8px 10px 8px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
 .door nav{--glass:rgba(46,7,5,.8);--glass2:rgba(120,26,18,.72)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -97,10 +97,11 @@ nav{pointer-events:auto;margin:-28px max(2vw,10px) 0;padding-top:16px!important;
 .shead{position:absolute;z-index:3;top:clamp(28px,5vw,56px);left:0;right:0;pointer-events:none}
 .shead .h2 .tiro{font-size:clamp(36px,4.4vw,56px)}
 .shead .h2 .en{font-size:clamp(20px,2.2vw,28px);color:var(--tur)}
-.stage{position:relative;height:100svh;min-height:680px;background:radial-gradient(120% 90% at 60% 55%,#7E1912 0%,#4B0E0A 55%,#2C0705 100%);overflow:hidden}
+.sw{position:relative}
+.stage{position:relative;height:100svh;min-height:820px;background:radial-gradient(120% 90% at 60% 55%,#7E1912 0%,#4B0E0A 55%,#2C0705 100%);overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
-.card{position:absolute;left:max(4vw,16px);top:190px;width:min(380px,34vw);padding:22px;z-index:2;display:grid;gap:10px}
-.card .tn{font-size:clamp(32px,3.4vw,44px);line-height:1.2}
+.card{position:absolute;left:max(4vw,16px);top:178px;bottom:24px;width:min(380px,32vw);padding:20px 22px;z-index:2;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.card .tn{font-size:clamp(30px,3vw,40px);line-height:1.2}
 .card h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,2.6vw,34px);line-height:1.05}
 .card .org{color:var(--soft)}
 .swatch{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
@@ -110,16 +111,18 @@ nav{pointer-events:auto;margin:-28px max(2vw,10px) 0;padding-top:16px!important;
 .pk p{color:var(--soft);font-size:15px}
 .price{font-size:15px}
 .price b{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;margin-right:6px}
-.sizes{display:flex;flex-wrap:wrap;gap:6px}
-.sizes span{font-size:13px;border:1px solid var(--edge);border-radius:999px;padding:3px 10px;white-space:nowrap;background:rgba(255,248,236,.06)}
-.dock{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:3;padding:12px;display:grid;gap:10px;width:min(980px,calc(100% - 32px))}
+.opts{display:grid;gap:4px;border-top:1px solid var(--edge);padding-top:8px}
+.opts span{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 10px;border-radius:10px;color:var(--soft)}
+.opts span b{font-variant-numeric:tabular-nums;color:var(--rice)}
+.opts span.on{background:rgba(242,169,0,.18);color:#FFE3A0;outline:1px solid rgba(242,169,0,.5)}
+.dock{position:absolute;left:calc(max(4vw,16px) + min(380px,32vw) + 20px);right:max(4vw,16px);bottom:24px;z-index:3;padding:12px;display:grid;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
 .chip,.seg button,.act{font:inherit;font-size:15px;font-weight:600;color:var(--rice);min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,248,236,.06);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .chip .te{font-weight:400}
 .chip i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
 .chip:hover,.seg button:hover,.act:hover{background:rgba(255,248,236,.16)}
 .chip[aria-selected=true]{background:rgba(255,248,236,.94);color:#5C1410;border-color:transparent}
-.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(30,6,4,.35);border:1px solid var(--edge);flex-wrap:wrap;justify-content:center}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:24px;background:rgba(30,6,4,.35);border:1px solid var(--edge);flex-wrap:wrap;justify-content:center}
 .seg button{border:0;background:transparent}
 .seg button[aria-pressed=true]{background:var(--tur);color:#2A1500}
 .act[aria-pressed=true]{border-color:var(--tur);background:rgba(242,169,0,.2);color:#FFE3A0}
@@ -127,11 +130,10 @@ nav{pointer-events:auto;margin:-28px max(2vw,10px) 0;padding-top:16px!important;
 .load{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:var(--soft);z-index:1;pointer-events:none}
 .prices{padding-block:28px 64px}
 .ptab{padding:18px clamp(16px,3vw,28px);overflow-x:auto}
-.ptab table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.ptab table{width:100%;border-collapse:collapse;font-size:15px}
 .ptab th,.ptab td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--edge)}
 .ptab td:not(:first-child),.ptab th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ptab td:first-child{display:flex;align-items:center;gap:10px}
-.ptab td:first-child i{width:14px;height:14px;border-radius:50%;flex:none}
+.ptab td:first-child i{display:inline-block;vertical-align:-1px;width:13px;height:13px;border-radius:50%;margin-right:8px}
 .ptab caption{text-align:left;font-size:14px;color:var(--soft);padding-bottom:6px}
 
 /* dabba */
@@ -142,8 +144,7 @@ nav{pointer-events:auto;margin:-28px max(2vw,10px) 0;padding-top:16px!important;
 .feat div{padding:16px 18px}
 .feat b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;margin-bottom:2px}
 .dfig{display:grid;place-items:center;gap:10px;text-align:center;font-size:14px;color:#5A5048}
-.dfig svg{width:min(100%,420px);height:auto;animation:spin 80s linear infinite;filter:drop-shadow(0 18px 24px rgba(90,50,10,.35))}
-@keyframes spin{to{transform:rotate(360deg)}}
+.dfig svg{width:min(100%,460px);height:auto;filter:drop-shadow(0 18px 24px rgba(90,50,10,.3))}
 
 /* festivals */
 .fest{position:relative;overflow:hidden;background:#2E0710}
@@ -193,11 +194,12 @@ footer a{color:#EFE4D2}
 .cue{display:none}
 .shead{position:static;padding:40px 0 0}
 .stage{height:62svh;min-height:400px}
-.card{position:static;width:auto;margin:14px 12px 0;border-radius:20px}
-.dock{position:static;transform:none;width:auto;margin:12px}
+.card{position:static;width:auto;margin:14px 12px 0;border-radius:20px;overflow:visible}
+.dock{position:static;width:auto;margin:12px}
 .row.prods{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;padding-bottom:4px}
-.row.prods .chip{flex:none;scroll-snap-align:start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dfig svg{animation:none}}
+.row.prods .chip{flex:none;scroll-snap-align:start}
+.ptab{padding:14px 12px}.ptab table{font-size:14px}.ptab th,.ptab td{padding:9px 4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -207,7 +209,7 @@ footer a{color:#EFE4D2}
 <nav class="glass" aria-label="Main">
 <a class="brand" href="#top" aria-label="Thalimpu home"><svg width="40" height="40" viewBox="-6 -6 252 252" aria-hidden="true"><path d="M32.00 132.00L132.00 32.00A16.97 16.97 0 1 0 108.00 32.00L208.00 132.00A16.97 16.97 0 1 0 208.00 108.00L108.00 208.00A16.97 16.97 0 1 0 132.00 208.00L32.00 108.00A16.97 16.97 0 1 0 32.00 132.00Z" fill="none" stroke="#FFF8EC" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="120.00" cy="20.00" r="7.65" fill="#F2A900"/><circle cx="220.00" cy="120.00" r="7.65" fill="#F2A900"/><circle cx="120.00" cy="220.00" r="7.65" fill="#F2A900"/><circle cx="20.00" cy="120.00" r="7.65" fill="#F2A900"/><path d="M80 118 H148 A34 26 0 0 1 80 118 Z" fill="#FFF8EC"/><path d="M142 118 L190 58" stroke="#FFF8EC" stroke-width="9" stroke-linecap="round"/><circle cx="192 " cy="56" r="8.1" fill="#FFF8EC"/><circle cx="96" cy="100" r="6.2" fill="#F2A900"/><circle cx="113" cy="86" r="5.4" fill="#F2A900"/><circle cx="128" cy="102" r="6.2" fill="#F2A900"/><path d="M100 168 q-7 -7.700000000000001 0 -14 q7 6.3 0 14 z" fill="#F2A900"/><path d="M114 168 q-8.5 -11.0 0 -20 q8.5 9.0 0 20 z" fill="#F2A900"/><path d="M128 168 q-7 -7.700000000000001 0 -14 q7 6.3 0 14 z" fill="#F2A900"/></svg><span class="tiro">తాలింపు</span><b lang="en">Thalimpu</b></a>
 <div class="navl" lang="en">
-<a href="#tested">Lab reports<span class="te" lang="te">పరీక్షలు</span></a><a href="#spices">Spices<span class="te" lang="te">పొడులు</span></a><a href="#dabba">Jars and dabba<span class="te" lang="te">డబ్బా</span></a><a href="#festivals">Festivals<span class="te" lang="te">పండుగలు</span></a><a href="#restaurants">Restaurants<span class="te" lang="te">హోటళ్లు</span></a>
+<a href="#tested">Lab reports<span class="te" lang="te">పరీక్షలు</span></a><a href="#spices">Spices<span class="te" lang="te">పొడులు</span></a><a href="#jars">Jars<span class="te" lang="te">జాడీలు</span></a><a href="#festivals">Festivals<span class="te" lang="te">పండుగలు</span></a><a href="#restaurants">Restaurants<span class="te" lang="te">హోటళ్లు</span></a>
 </div>
 </nav>
 </div>
@@ -262,6 +264,7 @@ footer a{color:#EFE4D2}
 
 <section class="shelf" id="spices" aria-labelledby="s-h">
 <div class="shead"><div class="wrap"><h2 class="h2" id="s-h"><span class="tiro">మా పొడులు</span><span class="en" lang="en">Five powders. Turn them, open them.</span></h2></div></div>
+<div class="sw">
 <div class="stage" id="stage" aria-label="3D spice shelf">
 <div class="load" id="load" lang="en">Setting the spices out on the doorstep…</div>
 </div>
@@ -274,7 +277,7 @@ footer a{color:#EFE4D2}
 <span class="swatch"><i id="c-sw"></i><span id="c-lid"></span></span>
 <div class="pk"><b id="c-pk"></b><p id="c-pkd"></p></div>
 <p class="price"><b id="c-price"></b> <span id="c-pnote"></span></p>
-<div class="sizes" id="c-sizes"></div>
+<div class="opts" id="c-sizes" role="list" aria-label="All three packs of this spice"></div>
 </article>
 <div class="dock glass" role="group" aria-label="Shelf controls">
 <div class="row prods" role="tablist" aria-label="Spices" id="chips"></div>
@@ -290,11 +293,12 @@ footer a{color:#EFE4D2}
 </div>
 </div>
 </div>
+</div>
 <div class="wrap prices" lang="en">
 <div class="ptab glass">
 <table>
 <caption>Launch prices, MRP including GST. Jar prices include the first 100 g refill. Prices are proposals until the founders approve them.</caption>
-<thead><tr><th scope="col">Spice</th><th scope="col">100 g refill</th><th scope="col">Amber jar + refill</th><th scope="col">Steel jar + refill</th></tr></thead>
+<thead><tr><th scope="col">Spice</th><th scope="col">Refill 100 g</th><th scope="col">Amber jar</th><th scope="col">Steel jar</th></tr></thead>
 <tbody id="ptab"></tbody>
 </table>
 </div>
@@ -303,17 +307,18 @@ footer a{color:#EFE4D2}
 
 <div class="gadapa" aria-hidden="true"></div>
 
-<section class="band dabba" id="dabba" aria-labelledby="j-h">
+<section class="band dabba" id="jars" aria-labelledby="j-h">
 <div class="wrap">
 <div>
-<h2 class="h2" id="j-h"><span class="tiro">ఏళ్ల తరబడి వాడుకునే డబ్బా</span><span class="en" lang="en">Buy the jar once. Refill it for years.</span></h2>
-<p class="lead" lang="en">Every home keeps a good container. Ours are made to stay: food-grade SS 304 steel or amber glass, an airtight silicone seal, and a lid in the colour of the spice inside. Refills come in sealed paper pouches, so the batch code and lab report always come with them.</p>
+<h2 class="h2" id="j-h"><span class="tiro">ఏళ్ల తరబడి వాడుకునే జాడీ</span><span class="en" lang="en">Buy the jar once. Refill it for years.</span></h2>
+<p class="lead" lang="en">Every home keeps a good container. Ours are made to stay: amber glass or food-grade SS 304 steel, an airtight silicone seal, and a lid in the colour of the spice inside. Refills come in sealed paper pouches, so the batch code and lab report always come with them.</p>
 <div class="feat" lang="en">
-<div class="glass lt"><b>The Thalimpu Dabba</b>A seven-katori steel masala dabba: five katoris etched for our powders, two left plain for your own mustard and menthi seeds. One 50 g refill fills one katori. We can engrave your family's name on the lid for weddings and gruhapravesam.</div>
-<div class="glass lt"><b>Build your dabba at the kirana</b>Collect ten sachet strips and get one etched steel katori free, until your dabba is full.</div>
+<div class="glass lt"><b>Amber glass jar, 200 ml</b>Holds one 100 g refill. Amber glass keeps light off the powder. From ₹179 with the first refill.</div>
+<div class="glass lt"><b>SS 304 steel jar, 200 ml</b>Laser-etched muggu label, the same gasket lid. From ₹479 with the first refill.</div>
+<div class="glass lt"><b>Paper refill pouch, 100 g</b>Reseal zip, batch code and lab report QR. From ₹55.</div>
 </div>
 </div>
-<figure class="dfig" style="margin:0"><svg id="dabbaSvg" viewBox="0 0 420 420" role="img" aria-label="Top view of the steel dabba: seven katoris, five in our spice colours and two plain"></svg><figcaption lang="en">Steel dabba, top view: five Thalimpu, two your own</figcaption></figure>
+<figure class="dfig" style="margin:0"><svg id="jarSvg" viewBox="0 0 440 300" role="img" aria-label="Drawing of an amber glass jar with a turmeric lid, a steel jar with a chilli lid, and a paper refill pouch"></svg><figcaption lang="en">Amber glass, steel and the paper refill. Turn them in 3D on the shelf above.</figcaption></figure>
 </div>
 </section>
 
@@ -377,7 +382,7 @@ footer a{color:#EFE4D2}
 <footer lang="en">
 <div class="wrap">
 <div><svg style="width:min(100%,280px);height:auto" viewBox="-6 -6 593 252" role="img" aria-label="Thalimpu"><title>Thalimpu</title><path d="M32.00 132.00L132.00 32.00A16.97 16.97 0 1 0 108.00 32.00L208.00 132.00A16.97 16.97 0 1 0 208.00 108.00L108.00 208.00A16.97 16.97 0 1 0 132.00 208.00L32.00 108.00A16.97 16.97 0 1 0 32.00 132.00Z" fill="none" stroke="#EFE4D2" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="120.00" cy="20.00" r="7.65" fill="#F2A900"/><circle cx="220.00" cy="120.00" r="7.65" fill="#F2A900"/><circle cx="120.00" cy="220.00" r="7.65" fill="#F2A900"/><circle cx="20.00" cy="120.00" r="7.65" fill="#F2A900"/><path d="M80 118 H148 A34 26 0 0 1 80 118 Z" fill="#EFE4D2"/><path d="M142 118 L190 58" stroke="#EFE4D2" stroke-width="9" stroke-linecap="round"/><circle cx="192 " cy="56" r="8.1" fill="#EFE4D2"/><circle cx="96" cy="100" r="6.2" fill="#F2A900"/><circle cx="113" cy="86" r="5.4" fill="#F2A900"/><circle cx="128" cy="102" r="6.2" fill="#F2A900"/><path d="M100 168 q-7 -7.700000000000001 0 -14 q7 6.3 0 14 z" fill="#F2A900"/><path d="M114 168 q-8.5 -11.0 0 -20 q8.5 9.0 0 20 z" fill="#F2A900"/><path d="M128 168 q-7 -7.700000000000001 0 -14 q7 6.3 0 14 z" fill="#F2A900"/><path d="M285.548 92.87Q279.4 92.87 275.07899999999995 90.84Q270.758 88.81 268.496 85.446Q266.234 82.082 266.234 78.196Q266.234 75.29599999999999 267.423 72.744Q268.612 70.19200000000001 270.903 68.56800000000001Q273.194 66.944 276.442 66.944Q279.69 66.944 281.836 68.771Q283.982 70.598 283.982 73.44Q283.982 75.934 282.213 77.877Q280.444 79.82 277.428 79.82Q274.76 79.82 272.933 78.225Q271.106 76.63 271.106 74.136Q271.106 71.874 272.556 70.018L272.44 69.902Q270.468 71.178 269.714 73.208Q268.96 75.238 268.96 76.978Q268.96 81.444 273.19399999999996 84.199Q277.428 86.954 285.374 86.954Q293.32 86.954 297.786 84.16999999999999Q302.252 81.386 302.252 76.862Q302.252 73.788 300.512 71.7L300.396 71.758Q300.454 72.106 300.483 72.483Q300.512 72.86 300.512 73.324Q300.512 75.818 298.946 77.761Q297.38 79.704 294.36400000000003 79.704Q292.74 79.704 291.203 79.008Q289.666 78.312 288.709 76.97800000000001Q287.752 75.644 287.752 73.672Q287.752 70.83 289.75300000000004 69.003Q291.754 67.176 294.77 67.176Q295.814 67.176 297.032 67.466L297.09000000000003 67.35Q295.64 65.262 293.581 64.42099999999999Q291.522 63.58 287.636 63.58H267.51L267.336 59.751999999999995H311.416Q315.882 59.751999999999995 317.999 61.927Q320.116 64.102 320.116 67.06Q320.116 70.076 318.173 71.729Q316.23 73.382 313.62 73.382Q310.836 73.382 309.096 71.613Q307.356 69.844 307.356 67.524Q307.356 66.77 307.64599999999996 65.697Q307.936 64.624 308.922 63.522H295.93L295.872 63.638Q298.656 65.146 299.932 68.452Q302.368 69.902 303.673 72.628Q304.978 75.354 304.978 78.254Q304.978 82.14 302.687 85.475Q300.396 88.81 296.04600000000005 90.84Q291.696 92.87 285.548 92.87ZM277.022 69.438Q275.398 69.438 274.35400000000004 70.62700000000001Q273.31 71.816 273.31 73.49799999999999Q273.31 75.122 274.325 76.253Q275.34 77.384 276.848 77.384Q278.414 77.384 279.51599999999996 76.22399999999999Q280.618 75.064 280.618 73.324Q280.618 71.642 279.57399999999996 70.53999999999999Q278.53 69.438 277.022 69.438ZM313.562 63.522Q312.054 63.522 310.894 64.595Q309.734 65.668 309.734 67.234Q309.734 68.8 310.865 69.844Q311.996 70.888 313.562 70.888Q315.244 70.888 316.375 69.844Q317.506 68.8 317.506 67.234Q317.506 65.668 316.375 64.595Q315.244 63.522 313.562 63.522ZM297.902 70.076Q296.568 69.554 295.35 69.554Q293.552 69.554 292.334 70.569Q291.116 71.584 291.116 73.44Q291.116 75.238 292.15999999999997 76.253Q293.204 77.268 294.538 77.268Q296.394 77.268 297.322 75.75999999999999Q298.25 74.252 298.25 72.396Q298.25 71.874 298.163 71.294Q298.076 70.714 297.902 70.076Z" fill="#F2A900"/><path d="M344.418 92.87Q340.184 92.87 336.617 91.47800000000001Q333.05 90.086 330.44000000000005 87.679Q327.83000000000004 85.272 326.38 82.16900000000001Q324.93 79.066 324.93 75.586Q324.93 71.816 326.641 68.916Q328.35200000000003 66.01599999999999 331.107 64.392Q333.862 62.768 336.994 62.768Q340.59000000000003 62.768 342.533 64.798Q344.476 66.828 344.476 69.438Q344.476 72.164 342.562 74.136Q340.648 76.108 337.40000000000003 76.108Q334.21000000000004 76.108 332.32500000000005 74.223Q330.44000000000005 72.338 330.44000000000005 69.844Q330.44000000000005 69.264 330.49800000000005 68.8Q330.55600000000004 68.336 330.788 67.756L330.672 67.69800000000001Q328.99 69.38 328.35200000000003 71.294Q327.71400000000006 73.208 327.71400000000006 74.658Q327.71400000000006 77.964 329.802 80.69Q331.89000000000004 83.416 335.60200000000003 85.03999999999999Q339.314 86.664 344.18600000000004 86.664Q349.87 86.664 353.872 84.518Q357.874 82.372 360.02000000000004 78.602Q362.16600000000005 74.832 362.16600000000005 69.96Q362.16600000000005 65.03 360.107 61.144Q358.048 57.257999999999996 354.65500000000003 54.67699999999999Q351.26200000000006 52.096 347.37600000000003 50.994L347.31800000000004 51.11Q347.608 51.806 347.75300000000004 52.531Q347.898 53.256 347.898 53.952Q347.898 56.446 345.98400000000004 58.157Q344.07000000000005 59.867999999999995 341.286 59.867999999999995Q339.66200000000003 59.867999999999995 338.154 59.20099999999999Q336.646 58.534 335.689 57.171Q334.732 55.808 334.732 53.778Q334.732 50.704 337.023 48.992999999999995Q339.314 47.282 342.79400000000004 47.282Q345.46200000000005 47.282 348.50700000000006 48.297Q351.552 49.312 354.51 51.284Q357.468 53.256 359.846 56.185Q362.22400000000005 59.114 363.67400000000004 62.913Q365.124 66.712 365.124 71.352Q365.124 75.934 363.64500000000004 79.84899999999999Q362.16600000000005 83.764 359.44000000000005 86.693Q356.71400000000006 89.622 352.8860000000001 91.24600000000001Q349.05800000000005 92.87 344.418 92.87ZM336.994 65.204H336.82000000000005Q335.08000000000004 65.262 333.94900000000007 66.509Q332.81800000000004 67.756 332.81800000000004 69.264Q332.81800000000004 71.12 334.00700000000006 72.309Q335.196 73.49799999999999 336.87800000000004 73.49799999999999Q338.73400000000004 73.49799999999999 339.865 72.309Q340.99600000000004 71.12 340.99600000000004 69.264Q340.99600000000004 67.582 339.836 66.393Q338.67600000000004 65.204 336.994 65.204ZM344.53400000000005 50.53Q343.60600000000005 50.472 343.20000000000005 50.472Q340.706 50.472 339.14 51.370999999999995Q337.574 52.269999999999996 337.574 54.068Q337.574 55.692 338.64700000000005 56.504Q339.72 57.315999999999995 341.17 57.315999999999995Q342.67800000000005 57.315999999999995 344.04100000000005 56.358999999999995Q345.40400000000005 55.402 345.40400000000005 53.43Q345.40400000000005 52.733999999999995 345.201 52.038Q344.99800000000005 51.342 344.53400000000005 50.53Z" fill="#F2A900"/><path d="M389.136 92.87Q385.77200000000005 92.87 382.90100000000007 91.565Q380.03000000000003 90.26 377.884 88.027Q375.738 85.794 374.578 82.894Q373.418 79.994 373.418 76.804Q373.418 73.44 374.694 70.656Q375.97 67.872 378.14500000000004 65.842Q380.32000000000005 63.812 383.13300000000004 62.681Q385.946 61.55 389.07800000000003 61.55Q393.37 61.55 396.821 63.609Q400.27200000000005 65.668 402.331 69.206Q404.39000000000004 72.744 404.39000000000004 77.21Q404.39000000000004 81.56 402.36 85.12700000000001Q400.33000000000004 88.694 396.879 90.78200000000001Q393.428 92.87 389.136 92.87ZM388.96200000000005 86.664Q392.442 86.664 395.226 85.243Q398.01000000000005 83.822 399.663 81.357Q401.31600000000003 78.892 401.31600000000003 75.702Q401.31600000000003 72.57 399.692 69.931Q398.06800000000004 67.292 395.31300000000005 65.668Q392.55800000000005 64.044 389.02000000000004 64.044Q385.598 64.044 382.75600000000003 65.61Q379.91400000000004 67.176 378.232 69.786Q376.55 72.396 376.55 75.586Q376.55 78.718 378.174 81.212Q379.798 83.706 382.611 85.185Q385.42400000000004 86.664 388.96200000000005 86.664Z" fill="#F2A900"/><path d="M420.63 92.87Q418.252 92.87 416.309 91.71000000000001Q414.36600000000004 90.55 413.235 88.549Q412.10400000000004 86.548 412.10400000000004 84.112Q412.10400000000004 81.676 413.235 79.762Q414.36600000000004 77.848 416.309 76.717Q418.252 75.586 420.68800000000005 75.586Q422.776 75.586 424.197 76.282Q425.61800000000005 76.978 426.51700000000005 78.02199999999999Q427.41600000000005 79.066 427.90900000000005 80.023Q428.40200000000004 80.98 428.634 81.502Q428.92400000000004 82.14 429.91 83.387Q430.896 84.634 432.752 85.649Q434.608 86.664 437.50800000000004 86.664Q440.69800000000004 86.664 442.612 85.33Q444.526 83.996 445.396 81.792Q446.266 79.588 446.266 77.036Q446.266 73.788 444.903 71.294Q443.54 68.8 441.336 67.40799999999999Q439.132 66.01599999999999 436.63800000000003 66.01599999999999Q436.232 66.01599999999999 435.68100000000004 66.04499999999999Q435.13 66.074 434.78200000000004 66.074Q433.33200000000005 66.074 432.6360000000001 65.32Q431.94000000000005 64.566 431.94000000000005 63.754Q431.94000000000005 63.058 432.54900000000004 62.304Q433.158 61.55 435.014 61.55Q436.928 61.55 439.30600000000004 62.593999999999994Q441.684 63.638 443.91700000000003 65.755Q446.15000000000003 67.872 447.571 71.09100000000001Q448.992 74.31 448.992 78.66Q448.992 82.894 447.6 86.113Q446.208 89.332 443.85900000000004 91.101Q441.51000000000005 92.87 438.552 92.87Q435.884 92.87 433.158 91.333Q430.432 89.796 428.92400000000004 86.084H428.692Q428.228 89.1 425.966 90.985Q423.704 92.87 420.63 92.87ZM442.49600000000004 105.92Q439.19000000000005 105.92 436.63800000000003 104.61500000000001Q434.086 103.31 432.346 101.164Q430.60600000000005 99.018 429.70700000000005 96.408Q428.80800000000005 93.798 428.80800000000005 91.188L429.098 91.13Q430.60600000000005 95.538 433.79600000000005 97.8Q436.98600000000005 100.062 441.04600000000005 100.062Q445.744 100.062 449.07900000000006 97.481Q452.41400000000004 94.9 454.154 90.521Q455.894 86.142 455.894 80.864Q455.894 77.036 455.024 74.16499999999999Q454.154 71.294 452.84900000000005 69.235Q451.54400000000004 67.176 450.15200000000004 65.813Q448.76000000000005 64.45 447.716 63.696Q447.194 63.29 446.64300000000003 62.623000000000005Q446.09200000000004 61.956 446.09200000000004 61.144Q446.09200000000004 60.39 446.672 59.867999999999995Q447.252 59.346 448.00600000000003 59.346Q449.514 59.346 451.341 61.230999999999995Q453.168 63.116 454.821 66.509Q456.47400000000005 69.902 457.51800000000003 74.368Q458.562 78.834 458.562 83.996Q458.562 89.796 457.199 93.97200000000001Q455.836 98.148 453.545 100.787Q451.254 103.426 448.38300000000004 104.673Q445.51200000000006 105.92 442.49600000000004 105.92ZM422.834 63.174H422.08000000000004Q418.48400000000004 61.144 416.57000000000005 59.983999999999995Q414.656 58.824 413.98900000000003 58.012Q413.322 57.199999999999996 413.322 56.33Q413.322 55.169999999999995 414.01800000000003 54.474Q414.714 53.778 415.932 53.778Q416.68600000000004 53.778 417.41100000000006 54.271Q418.136 54.763999999999996 419.26700000000005 56.358999999999995Q420.398 57.954 422.312 61.26Q424.86400000000003 58.998 426.69100000000003 57.229Q428.51800000000003 55.46 429.88100000000003 53.864999999999995Q431.244 52.269999999999996 432.46200000000005 50.53Q432.752 50.065999999999995 432.98400000000004 49.891999999999996Q433.216 49.717999999999996 433.91200000000003 49.66Q434.144 49.602 435.101 49.57299999999999Q436.05800000000005 49.544 437.10200000000003 49.486Q438.146 49.428 438.668 49.428Q439.30600000000004 49.428 439.48 49.515Q439.654 49.602 439.654 49.833999999999996Q439.654 50.123999999999995 438.552 50.994Q436.58000000000004 52.443999999999996 434.869 53.690999999999995Q433.158 54.937999999999995 431.447 56.214Q429.73600000000005 57.489999999999995 427.677 59.143Q425.61800000000005 60.796 422.834 63.174ZM420.572 87.012Q423.124 87.012 424.69000000000005 85.794Q426.25600000000003 84.576 426.25600000000003 82.77799999999999Q426.25600000000003 80.806 424.545 79.327Q422.834 77.848 420.456 77.848Q418.83200000000005 77.848 417.58500000000004 78.631Q416.338 79.414 415.64200000000005 80.545Q414.946 81.676 414.946 82.836Q414.946 84.402 416.367 85.707Q417.788 87.012 420.572 87.012Z" fill="#F2A900"/><path d="M275.098 172.0V123.16H287.086V172.0ZM263.036 133.372V123.16H299.148V133.372Z" fill="#EFE4D2"/><path d="M301.96 172.0V151.354V120.2H313.948V129.96800000000002Q313.948 131.522 313.763 134.075Q313.578 136.628 313.245 139.514Q312.912 142.4 312.57899999999995 145.027Q312.246 147.654 312.024 149.43H312.69Q313.356 143.288 314.984 139.40300000000002Q316.61199999999997 135.518 319.424 133.70499999999998Q322.236 131.892 326.23199999999997 131.892Q332.522 131.892 335.556 136.369Q338.59 140.846 338.59 149.874V172.0H326.602V150.392Q326.602 146.248 325.49199999999996 144.324Q324.382 142.4 321.866 142.4Q319.646 142.4 317.87 144.065Q316.094 145.73 315.02099999999996 149.356Q313.948 152.982 313.948 158.754V172.0Z" fill="#EFE4D2"/><path d="M353.02 173.036Q350.06 173.036 347.39599999999996 172.0Q344.73199999999997 170.964 343.03 168.63299999999998Q341.328 166.302 341.328 162.38Q341.328 158.754 342.734 156.497Q344.14 154.24 346.508 152.871Q348.876 151.502 351.688 150.799Q354.5 150.096 357.238 149.578Q361.086 148.838 363.01 148.394Q364.93399999999997 147.95 365.63699999999994 147.358Q366.34 146.766 366.34 145.73Q366.34 143.584 364.749 142.474Q363.158 141.364 360.568 141.364Q358.94 141.364 357.312 141.95600000000002Q355.68399999999997 142.548 354.64799999999997 144.065Q353.61199999999997 145.582 353.686 148.394L343.03 147.654Q342.882 142.992 344.43600000000004 139.921Q345.99 136.85 348.69100000000003 135.111Q351.392 133.372 354.611 132.632Q357.83 131.892 361.012 131.892Q366.858 131.892 370.632 134.075Q374.406 136.258 376.219 140.365Q378.032 144.472 378.032 150.318V157.274Q378.032 159.716 378.032 162.195Q378.032 164.674 378.032 167.11599999999999Q378.032 169.558 378.032 172.0H367.67199999999997Q367.67199999999997 169.336 367.67199999999997 166.598Q367.67199999999997 163.86 367.67199999999997 160.826H367.228Q366.932 164.156 365.045 166.93099999999998Q363.158 169.706 360.087 171.37099999999998Q357.01599999999996 173.036 353.02 173.036ZM357.978 164.304Q359.236 164.304 360.679 163.823Q362.122 163.342 363.41700000000003 162.23200000000003Q364.712 161.122 365.52599999999995 159.161Q366.34 157.2 366.34 154.314V152.538L368.33799999999997 152.316Q367.746 153.278 366.37699999999995 153.87Q365.008 154.462 363.306 154.795Q361.604 155.128 359.865 155.461Q358.126 155.794 356.64599999999996 156.349Q355.166 156.904 354.241 157.829Q353.316 158.754 353.316 160.382Q353.316 162.306 354.68499999999995 163.305Q356.054 164.304 357.978 164.304Z" fill="#EFE4D2"/><path d="M382.02799999999996 172.0V120.2H394.01599999999996V172.0Z" fill="#EFE4D2"/><path d="M398.456 172.0V132.928H410.444V172.0Z" fill="#EFE4D2"/><path d="M406.5 113.5 L413.1 120.2 L406.5 126.9 L399.8 120.2 Z" fill="#F2A900"/><path d="M414.884 172.0V150.318V132.928H425.02200000000005V148.838H425.61400000000003Q426.132 142.622 427.649 138.92200000000003Q429.16600000000005 135.222 431.71900000000005 133.55700000000002Q434.27200000000005 131.892 437.824 131.892Q441.524 131.892 443.818 133.70499999999998Q446.112 135.518 447.222 139.255Q448.332 142.992 448.25800000000004 148.838H448.85Q449.36800000000005 142.696 450.99600000000004 138.99599999999998Q452.624 135.296 455.288 133.594Q457.952 131.892 461.57800000000003 131.892Q464.612 131.892 466.832 133.002Q469.052 134.112 470.569 136.332Q472.086 138.552 472.826 141.91899999999998Q473.56600000000003 145.286 473.56600000000003 149.8V172.0H461.57800000000003V150.836Q461.57800000000003 148.024 461.09700000000004 146.137Q460.61600000000004 144.25 459.654 143.325Q458.692 142.4 457.21200000000005 142.4Q455.288 142.4 453.66 144.139Q452.03200000000004 145.878 451.033 149.356Q450.03400000000005 152.834 450.03400000000005 158.162V172.0H438.34200000000004V150.54Q438.34200000000004 147.728 437.86100000000005 145.952Q437.38000000000005 144.176 436.38100000000003 143.288Q435.382 142.4 433.90200000000004 142.4Q432.052 142.4 430.461 143.917Q428.87 145.434 427.871 148.91199999999998Q426.872 152.39 426.872 158.162V172.0Z" fill="#EFE4D2"/><path d="M477.63599999999997 182.952V146.84V132.928H488.144V144.99H488.662Q489.476 140.624 491.104 137.701Q492.73199999999997 134.778 495.28499999999997 133.33499999999998Q497.83799999999997 131.892 501.464 131.892Q506.05199999999996 131.892 509.27099999999996 134.223Q512.49 136.554 514.155 141.10500000000002Q515.8199999999999 145.656 515.8199999999999 152.316Q515.8199999999999 159.494 513.933 164.082Q512.0459999999999 168.67 508.78999999999996 170.853Q505.534 173.036 501.39 173.036Q498.06 173.036 495.50699999999995 171.63Q492.95399999999995 170.224 491.289 167.301Q489.62399999999997 164.378 488.95799999999997 159.938H488.292Q488.662 162.084 488.95799999999997 164.41500000000002Q489.25399999999996 166.746 489.43899999999996 169.003Q489.62399999999997 171.26 489.62399999999997 173.332V182.952ZM496.876 163.194Q499.24399999999997 163.194 500.76099999999997 161.714Q502.27799999999996 160.234 502.981 157.829Q503.68399999999997 155.424 503.68399999999997 152.76Q503.68399999999997 149.8 502.907 147.395Q502.13 144.99 500.613 143.54700000000003Q499.096 142.104 496.876 142.104Q495.46999999999997 142.104 494.138 142.733Q492.806 143.362 491.77 144.65699999999998Q490.734 145.952 490.105 147.95Q489.476 149.948 489.476 152.76V153.204Q489.476 155.424 489.91999999999996 157.05200000000002Q490.364 158.68 491.104 159.864Q491.844 161.048 492.806 161.788Q493.768 162.528 494.804 162.861Q495.84 163.194 496.876 163.194Z" fill="#EFE4D2"/><path d="M531.7299999999999 173.036Q525.366 173.036 522.295 168.596Q519.2239999999999 164.156 519.2239999999999 154.98V132.928H531.212V154.832Q531.212 159.124 532.433 160.826Q533.654 162.528 535.948 162.528Q537.5759999999999 162.528 538.9449999999999 161.677Q540.314 160.826 541.3499999999999 159.087Q542.386 157.348 542.941 154.61Q543.496 151.872 543.496 148.024V132.928H555.4839999999999V154.388V172.0H545.2719999999999V156.756H544.7539999999999Q544.31 162.454 542.756 166.043Q541.202 169.632 538.4639999999999 171.334Q535.726 173.036 531.7299999999999 173.036Z" fill="#EFE4D2"/></svg><p style="margin-top:12px">Every tadka starts here.<br>Tested before the tadka.</p><p>Medchal, Telangana</p></div>
-<div><p><b>Shop</b></p><p><a href="#spices">Spice powders</a></p><p><a href="#dabba">Jars and dabba</a></p><p><a href="#tested">Batch reports</a></p></div>
+<div><p><b>Shop</b></p><p><a href="#spices">Spice powders</a></p><p><a href="#jars">Jars and refills</a></p><p><a href="#tested">Batch reports</a></p></div>
 <div><p><b>Kitchens</b></p><p><a href="#restaurants">Restaurant and caterer supply</a></p><p><a href="#festivals">Festival packs</a></p><p><a href="#story">Our story</a></p></div>
 </div>
 <p class="pre wrap">Preview of the Thalimpu website. Jar and pouch materials, festival packs and launch prices are proposals until the founders and suppliers confirm them. The QR code and batch numbers shown are samples. Contact details and the FSSAI licence number will be added before launch.</p>
@@ -413,8 +418,12 @@ let s=g.loops.map(l=>`<path d="${pathOf(l,u,o)}" fill="none" stroke="${line}" st
 for(let i=0;i<m;i++)for(let j=0;j<n;j++)s+=`<circle cx="${(2*i+1)*u+o}" cy="${(2*j+1)*u+o}" r="4" fill="${dot}"/>`;el.innerHTML=s}
 bg('labMug',22,10,82,'#FFF8EC','#B3261E',4);bg('horMug',22,10,31,'#FFF8EC','#F2A900',3);
 
-const ang=[[0,0],[0,-1],[.87,-.5],[.87,.5],[0,1],[-.87,.5],[-.87,-.5]],KC=SPX.map(p=>p[2]).concat(['#2A2420','#C79A3A']);
-document.getElementById('dabbaSvg').innerHTML=`<defs><radialGradient id="gd" cx=".4" cy=".35"><stop offset="0" stop-color="#F7F5F1"/><stop offset="1" stop-color="#A39E96"/></radialGradient><radialGradient id="gk" cx=".4" cy=".35"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9C4BC"/></radialGradient></defs><circle cx="210" cy="210" r="204" fill="url(#gd)"/><circle cx="210" cy="210" r="190" fill="#CFCAC2"/>${ang.map((a,i)=>`<circle cx="${210+a[0]*116}" cy="${210+a[1]*116}" r="54" fill="url(#gk)"/><circle cx="${210+a[0]*116}" cy="${210+a[1]*116}" r="43" fill="${KC[i]}"/><circle cx="${196+a[0]*116}" cy="${198+a[1]*116}" r="12" fill="#fff" opacity=".18"/>`).join('')}`;
+const lid=(x,c)=>`<rect x="${x+14}" y="40" width="92" height="22" rx="7" fill="${c}"/><rect x="${x+18}" y="62" width="84" height="5" fill="#2A2622"/>`;
+const lab=(x,f)=>`<rect x="${x+30}" y="110" width="60" height="78" rx="6" fill="${f?'#FFF8EC':'none'}" stroke="${f?'#B3261E':'#6A655E'}" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M${x+60} 124 L${x+72} 136 L${x+60} 148 L${x+48} 136Z" fill="${f?'#B3261E':'#6A655E'}"/><rect x="${x+40}" y="158" width="40" height="5" rx="2" fill="#3A322C"/><rect x="${x+44}" y="168" width="32" height="4" rx="2" fill="#3A322C" opacity=".7"/>`;
+document.getElementById('jarSvg').innerHTML=`<defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#5E300B"/><stop offset=".45" stop-color="#B8722C"/><stop offset="1" stop-color="#6E3A0E"/></linearGradient><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#9C978F"/><stop offset=".4" stop-color="#F5F3F0"/><stop offset="1" stop-color="#8F8A83"/></linearGradient></defs>
+${lid(10,'#F2A900')}<rect x="18" y="67" width="104" height="200" rx="16" fill="url(#ga)"/><rect x="26" y="78" width="8" height="170" rx="4" fill="#FFE6B4" opacity=".25"/>${lab(10,1)}
+${lid(160,'#C4302B')}<rect x="168" y="67" width="104" height="200" rx="16" fill="url(#gs)"/>${lab(160,0)}
+<path d="M318 70 H418 L424 267 H312Z" fill="#C8975E"/><path d="M318 70 H418 V88 H318Z" fill="#A87A45"/><rect x="326" y="120" width="84" height="70" rx="8" fill="#8A7350"/><rect x="336" y="134" width="64" height="40" rx="6" fill="#FFF8EC"/><rect x="346" y="146" width="44" height="5" rx="2" fill="#3A322C"/><rect x="350" y="157" width="36" height="4" rx="2" fill="#3A322C" opacity=".7"/><rect x="340" y="210" width="34" height="34" fill="#fff"/><path d="M344 214h10v10h-10zM360 214h10v10h-10zM344 230h10v10h-10zM362 232h6v6h-6z" fill="#1E1A16"/>`;
 
 const ic={
 muggu:'<path d="M28 4 L52 28 L28 52 L4 28Z" fill="none" stroke="#FFF8EC" stroke-width="3"/><path d="M28 14 L42 28 L28 42 L14 28Z" fill="none" stroke="#F2A900" stroke-width="3"/><circle cx="28" cy="28" r="4" fill="#D6336C"/><circle cx="28" cy="4" r="3" fill="#F2A900"/><circle cx="52" cy="28" r="3" fill="#F2A900"/><circle cx="28" cy="52" r="3" fill="#F2A900"/><circle cx="4" cy="28" r="3" fill="#F2A900"/>',
@@ -422,11 +431,11 @@ mango:'<path d="M10 30 C14 12 34 6 48 12 C44 30 30 44 10 30Z" fill="#3F7D2C"/><p
 jaadi:'<path d="M16 14 H40 L44 22 C50 30 48 48 38 52 H18 C8 48 6 30 12 22Z" fill="#8A5A3A"/><path d="M16 14 H40 V10 H16Z" fill="#5E3A24"/><path d="M12 30 H44" stroke="#F2C27A" stroke-width="3"/><circle cx="28" cy="40" r="5" fill="#C4302B"/>',
 flower:'<path d="M28 52 L14 22 H42Z" fill="#D6336C"/><path d="M28 40 L18 18 H38Z" fill="#F2A900"/><path d="M28 30 L21 14 H35Z" fill="#9B5DE5"/><circle cx="28" cy="12" r="5" fill="#FFF8EC"/>',
 diya:'<path d="M8 34 C14 46 42 46 48 34Z" fill="#D9AC52"/><path d="M28 32 C22 26 24 18 28 10 C32 18 34 26 28 32Z" fill="#F2A900"/><path d="M28 30 C26 26 26 22 28 18 C30 22 30 26 28 30Z" fill="#FFF3C4"/>'};
-const F=[['muggu','సంక్రాంతి','Sankranti','January','Muggulu at every door, pulihora and chakkilalu in every kitchen. Pulihora starts with a turmeric and chilli tadka.','Plan: a Sankranti gift dabba with a muggu-etched lid.'],
+const F=[['muggu','సంక్రాంతి','Sankranti','January','Muggulu at every door, pulihora and chakkilalu in every kitchen. Pulihora starts with a turmeric and chilli tadka.','Plan: a Sankranti gift set of two steel jars with refills.'],
 ['mango','ఉగాది','Ugadi','March or April','The Telugu new year, and Ugadi pachadi with its six tastes. A good day to start a fresh pantry.','Plan: a new-year refill set of all five powders.'],
 ['jaadi','ఆవకాయ కాలం','Avakaya season','April to June','Raw mangoes, mustard, gingelly oil and a lot of red chilli powder. The whole family helps.','Plan: a stoneware jaadi with Guntur chilli powder and turmeric.'],
 ['flower','బతుకమ్మ, దసరా','Bathukamma and Dasara','September or October','Telangana stacks flowers into Bathukamma, then the Dasara feast fills the house.','Plan: garam masala gift packs for the Dasara table.'],
-['diya','దీపావళి','Deepavali','October or November','Lamps on the doorstep, sweets and savouries to share with every neighbour.','Plan: an engraved steel dabba as a family gift.']];
+['diya','దీపావళి','Deepavali','October or November','Lamps on the doorstep, sweets and savouries to share with every neighbour.','Plan: a gift set of five amber jars for the family.']];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 document.getElementById('fcards').innerHTML=F.map(f=>`<article class="fc glass"><svg viewBox="0 0 56 56" aria-hidden="true">${ic[f[0]]}</svg><h3 class="tiro" lang="te">${esc(f[1])}</h3><p lang="en"><b>${esc(f[2])}</b> <span class="when">${esc(f[3])}</span></p><p class="d" lang="en">${esc(f[4])}</p><p class="plan" lang="en">${esc(f[5])}</p></article>`).join('');
 
@@ -463,7 +472,7 @@ $('c-te').textContent=s.te;$('c-en').textContent=s.en;$('c-org').textContent=s.o
 $('c-sw').style.background=s.c;$('c-lid').textContent=(st.mode==='pouch'?'Pack colour: ':'Lid and gasket: ')+s.cn;
 $('c-pk').textContent=p.t;$('c-pkd').textContent=p.d;
 $('c-price').textContent='₹'+s.m[st.mode];$('c-pnote').textContent=st.mode==='pouch'?'launch price, 100 g refill, MRP incl. GST':'launch price, jar with the first 100 g refill, MRP incl. GST';
-$('c-sizes').innerHTML=s.s.map(x=>`<span>${x}</span>`).join('');
+$('c-sizes').innerHTML=[['pouch','100 g paper refill'],['amber','Amber jar + refill'],['steel','Steel jar + refill']].map(([k,l])=>`<span role="listitem" class="${k===st.mode?'on':''}">${l}<b>₹${s.m[k]}</b></span>`).join('');
 document.querySelectorAll('.chip').forEach((b,i)=>{b.setAttribute('aria-selected',i===st.sel);b.tabIndex=i===st.sel?0:-1});
 document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
 $('b-open').hidden=st.mode==='pouch';
